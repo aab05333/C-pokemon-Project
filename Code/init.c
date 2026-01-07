@@ -24,7 +24,7 @@ Pokemon Pokemons[MAX_POKEMON];
 void initializeTypes(void) {
     FILE *file = fopen("../types.txt", "r");
     if (file == NULL) {
-        printf("Error: Cannot open types.txt\n");
+        printf("Error222: Cannot open types.txt\n");
         exit(1);
     }
     

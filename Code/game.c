@@ -1,18 +1,12 @@
-/*
- * game.c - Game logic and battle system
- * Handles player setup, rounds, and damage calculation
- */
 
-#include "types.h"
+#include
 
-/* ==================== HELPER FUNCTIONS ==================== */
 
-/*
- * getTypeEffectiveness - Find damage multiplier for attacker type vs defender type
- * Returns 1.0 if type not found or defender type is "None"
- */
+
+
+
 float getTypeEffectiveness(char *attackerType, char *defenderType) {
-    /* "None" type takes normal damage */
+    
     if (strcmp(defenderType, "None") == 0) {
         return 1.0f;
     }
@@ -415,25 +409,16 @@ void playRound(Player *player1, Player *player2) {
     }
 }
 
-/*
- * game - Main game function
- * Sets up players, runs rounds until someone wins
- */
 void game(void) {
     Player player1, player2;
     
-    printf("========================================\n");
     printf("       POKEMON BATTLE GAME\n");
-    printf("========================================\n\n");
     
-    /* Setup both players */
     setupPlayer(&player1, 1);
     setupPlayer(&player2, 2);
     
-    printf("========================================\n");
     printf("Let the battle begin!\n");
     printf("%s vs %s\n", player1.name, player2.name);
-    printf("========================================\n");
     
     printf("\n%s sends out %s!\n", 
            player1.name, player1.pokemons[0].name);
@@ -445,10 +430,7 @@ void game(void) {
         playRound(&player1, &player2);
     }
     
-    /* Announce winner */
-    printf("\n========================================\n");
     printf("GAME OVER!\n");
-    printf("========================================\n");
     
     if (hasAlivePokemon(&player1)) {
         printf("%s wins the battle!\n", player1.name);
