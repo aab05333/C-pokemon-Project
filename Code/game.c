@@ -253,7 +253,6 @@ void playRound(Player *player1, Player *player2) {
     int switch1 = -1, switch2 = -1;
     
 
-    printf("\n========================================\n");
     printf("%s's turn (%s, HP: %d/%d)\n", 
            player1->name, poke1->name, poke1->currentHP, poke1->maxHP);
     printf("1 - Attack\n");
@@ -272,8 +271,7 @@ void playRound(Player *player1, Player *player2) {
         switch1 = selectPokemon(player1);
     }
     
-   
-    printf("\n========================================\n");
+
     printf("%s's turn (%s, HP: %d/%d)\n", 
            player2->name, poke2->name, poke2->currentHP, poke2->maxHP);
     printf("1 - Attack\n");
@@ -293,7 +291,7 @@ void playRound(Player *player1, Player *player2) {
     }
     
    
-    printf("\n========================================\n");
+
     printf("Battle!\n");
     
     if (switch1 >= 0) {

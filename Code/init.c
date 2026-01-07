@@ -1,13 +1,11 @@
 #include "types.h"
 
-/* ---------------- SIMPLE HELPERS ---------------- */
 
 float getEff(int atkType, int defType) {
     if (defType < 0) return 1.0f;
     return typeChart[atkType][defType];
 }
 
-/* ---------------- RANDOM ASSIGN ---------------- */
 
 void assignRandomMoves(Pokemon *p) {
     int used[MAX_MOVES] = {0};
@@ -37,7 +35,6 @@ void setupPlayer(Player *pl, int num) {
     }
 }
 
-/* ---------------- DAMAGE ---------------- */
 
 void applyDamage(Pokemon *atk, Pokemon *def, int moveSlot) {
     Move *m = &Moves[atk->moves[moveSlot]];
@@ -59,8 +56,6 @@ void applyDamage(Pokemon *atk, Pokemon *def, int moveSlot) {
 
     printf("%s used %s! Damage: %d\n", atk->name, m->name, dmg);
 }
-
-/* ---------------- GAME ---------------- */
 
 void game(void) {
     Player p1, p2;
